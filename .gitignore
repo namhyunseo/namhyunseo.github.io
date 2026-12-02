@@ -2,6 +2,6 @@ node_modules/
 dist/
 .astro/
 .DS_Store
-posts/.obsidian/workspace*.json
-posts/.obsidian/cache
-posts/.trash/
+# 노션에서 빌드 때 받아 오는 글 · 이미지 (원본은 노션)
+src/content/notion/
+public/notion/

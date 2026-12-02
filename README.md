@@ -1,16 +1,13 @@
 # HSBlog
 
-제목과 글만 있는 개인 블로그. Astro 정적 사이트.
+제목과 글만 있는 개인 블로그. Astro 정적 사이트 → GitHub Pages(https://namhyunseo.github.io).
 
-- **글 쓰기:** 옵시디언에서 `posts/` 폴더를 볼트로 열기 → `.md` 하나 = 글 하나.
-  - 맨 위 frontmatter 에 `title` · `date` 만. `draft: true` 면 안 보임.
-  - 파일 이름 = 글 주소 (`posts/hello.md` → `/hello/`). 영문 · 숫자 · `-` 권장.
-  - `_` 로 시작하는 파일(예: `_템플릿.md`)은 사이트에 안 나감.
-  - 이미지는 `posts/assets/` (옵시디언 설정에 맞춰 둠), 마크다운 링크 `![](assets/x.png)`.
-- **로컬:** Node 22.23.4 이상 필요(Astro 7). `npm run dev` → http://localhost:4321
-- **빌드:** `npm run build` → `dist/`
-- **자동 올리기 (Obsidian Git):** `posts/.obsidian/plugins/obsidian-git` 설치 · 설정해 둠.
-  - 마지막 수정 5분 뒤 자동 commit + push → GitHub Actions 배포. 볼트 열 때 자동 pull.
-  - `limitToVault` 켜 둠 — `posts/` 안 파일만 커밋.
-  - 쓰는 중인 글은 `draft: true` 로 (템플릿 기본값). 올릴 때 지우거나 `false`.
-  - 바로 올리기: 명령 팔레트(Cmd+P) → 「Git: Commit-and-sync」.
+- **글 쓰기 = 노션 「블로그 글」 데이터베이스** (노션 DB 페이지 안).
+  - 한 줄 = 글 하나. 칸: 제목 · 상태(초안 / 발행) · 카테고리(사업 / 외주 / 나만의 시스템) · 태그 · 날짜 · 주소 · 요약.
+  - **상태를 「발행」으로 바꾸면 1시간 안에 사이트에 올라간다.** 바로 올리려면 GitHub Actions › Deploy › Run workflow.
+  - 주소를 비우면 날짜(예: `20261202`)가 주소가 된다. 영문 · 숫자 · `-` 권장.
+  - 본문은 제목 · 문단 · 목록 · 인용 · 코드 · 이미지 · 구분선 위주로. 토글 · 콜아웃 같은 노션 전용 블록은 단순하게 바뀐다.
+  - 노션에 올린 이미지는 빌드 때 `public/notion/` 으로 내려받는다(노션 주소는 1시간 뒤 만료).
+- **연결:** 노션 통합(읽기 전용)을 「블로그 글」에만 연결, 키는 GitHub Secrets `NOTION_TOKEN`. 데이터 소스 ID 는 `deploy.yml` 에.
+- **로컬:** Node 22.23.4 이상(Astro 7). 글을 받아 보려면 `NOTION_TOKEN=… NOTION_DATA_SOURCE_ID=… npm run sync` → `npm run dev`. 토큰 없이 빌드하면 받기를 건너뛴다(CI 에서는 실패시킴 — 빈 블로그 배포 방지).
+- 예전 옵시디언 `posts/` 볼트는 2026-12-02 에 노션으로 옮기고 지웠다(git 기록에 남음).

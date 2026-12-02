@@ -11,7 +11,7 @@ const posts = await getPosts();
       <li>
         <a href={`/${p.id}/`}>
           <span class="t">{p.data.title}</span>
-          <span class="d">{formatDate(p.data.date)}</span>
+          <span class="d">{p.data.category && `${p.data.category} · `}{formatDate(p.data.date)}</span>
         </a>
       </li>
     ))}

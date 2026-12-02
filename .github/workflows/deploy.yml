@@ -3,7 +3,9 @@ name: Deploy
 on:
   push:
     branches: [master]
-  workflow_dispatch:
+  workflow_dispatch: # 「지금 올리기」 — Actions 탭 › Deploy › Run workflow
+  schedule:
+    - cron: '0 * * * *' # 노션에서 「발행」으로 바꾼 글을 1시간마다 반영
 
 permissions:
   contents: read
@@ -22,6 +24,9 @@ jobs:
       - uses: withastro/action@v6
         with:
           node-version: 24
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_DATA_SOURCE_ID: 42a54268-8859-8157-a6f1-000b5ee3df11
 
   deploy:
     needs: build

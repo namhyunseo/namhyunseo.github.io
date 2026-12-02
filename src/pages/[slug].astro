@@ -11,9 +11,12 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 ---
-<Base title={post.data.title}>
+<Base title={post.data.title} description={post.data.summary}>
   <a class="back" href="/">← HSBlog</a>
   <h1 class="title">{post.data.title}</h1>
-  <p class="date">{formatDate(post.data.date)}</p>
+  <p class="date">
+    {post.data.category && `${post.data.category} · `}{formatDate(post.data.date)}
+    {post.data.tags.length > 0 && <span class="tags">{post.data.tags.map((t) => `#${t}`).join(' ')}</span>}
+  </p>
   <div class="body"><Content /></div>
 </Base>

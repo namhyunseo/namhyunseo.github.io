@@ -1,7 +1,7 @@
 import { getCollection } from 'astro:content';
 
 export async function getPosts() {
-  const all = await getCollection('posts', ({ data }) => !data.draft);
+  const all = await getCollection('posts');
   return all.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 
