@@ -62,7 +62,11 @@ for (const page of pages) {
     return `![${caption}](/notion/${file})`;
   });
 
-  const body = n2m.toMarkdownString(await n2m.pageToMarkdown(page.id)).parent ?? '';
+  const md = n2m.toMarkdownString(await n2m.pageToMarkdown(page.id)).parent ?? '';
+  // 본문 맨 위에 제목을 한 번 더 쓰면(노션 습관) 글 화면에 제목이 두 번 나와서 뺀다
+  const norm = (s) => s.replace(/[.\s]+$/, '').trim();
+  const first = md.match(/^\s*# (.+)\n*/);
+  const body = first && norm(first[1]) === norm(title) ? md.slice(first[0].length) : md;
   const front = {
     title,
     date,
